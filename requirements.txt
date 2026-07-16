@@ -2,3 +2,6 @@ pandas
 requests
 tqdm
 ipykernel
+polars
+pyarrow
+duckdb
