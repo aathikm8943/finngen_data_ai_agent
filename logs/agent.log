@@ -1,0 +1,69 @@
+2026-07-18 15:04:52,944 [WARNING] finngen_agent.graph: OPENAI_API_KEY not set; using a lightweight fallback response path
+2026-07-18 15:04:52,947 [INFO] finngen_agent.graph: Received question: List phenotypes
+2026-07-18 15:04:52,949 [INFO] finngen_agent.graph: Falling back to default tool selection for: List phenotypes
+2026-07-18 15:05:26,788 [WARNING] finngen_agent.graph: OPENAI_API_KEY not set; using a lightweight fallback response path
+2026-07-18 15:05:26,791 [INFO] finngen_agent.graph: Received question: List phenotypes
+2026-07-18 15:05:26,793 [INFO] finngen_agent.graph: Falling back to default tool selection for: List phenotypes
+2026-07-18 15:05:26,818 [INFO] finngen_agent.graph: Generated fallback answer for question: List phenotypes
+2026-07-18 15:05:26,819 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:08:18,740 [WARNING] finngen_agent.graph: OPENAI_API_KEY not set; using a lightweight fallback response path
+2026-07-18 15:08:18,745 [WARNING] finngen_agent.graph: OPENAI_API_KEY not set; using a lightweight fallback response path
+2026-07-18 15:08:47,131 [WARNING] finngen_agent.graph: OPENAI_API_KEY not set; using a lightweight fallback response path
+2026-07-18 15:09:37,612 [INFO] finngen_agent.graph: Received question: Summarize the dataset
+2026-07-18 15:09:43,680 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:20:12,049 [INFO] finngen_agent.graph: Received question: Summarize the overall dataset
+2026-07-18 15:20:16,990 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:20:16,991 [INFO] finngen_agent.graph: Received question: List the top 10 genes and explain their relevance
+2026-07-18 15:20:55,265 [INFO] finngen_agent.graph: Received question: Summarize the overall dataset
+2026-07-18 15:20:58,930 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:20:58,931 [INFO] finngen_agent.graph: Received question: List the top 10 genes and explain their relevance
+2026-07-18 15:20:58,933 [WARNING] finngen_agent.graph: Using default fallback for tool top_genes with question: List the top 10 genes and explain their relevance
+2026-07-18 15:22:37,108 [INFO] finngen_agent.graph: Received question: Summarize the overall dataset
+2026-07-18 15:22:40,723 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:22:40,723 [INFO] finngen_agent.graph: Received question: List the top 10 genes and explain their relevance
+2026-07-18 15:22:40,726 [WARNING] finngen_agent.graph: Using default fallback for tool top_genes with question: List the top 10 genes and explain their relevance
+2026-07-18 15:22:49,196 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:22:49,196 [INFO] finngen_agent.graph: Received question: Compare type 2 diabetes and coronary artery disease
+2026-07-18 15:22:53,920 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:22:53,920 [INFO] finngen_agent.graph: Received question: Find the strongest gene associations for APOE
+2026-07-18 15:22:58,344 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:22:58,344 [INFO] finngen_agent.graph: Received question: Show me the top variants for hypertension
+2026-07-18 15:23:01,296 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:23:01,296 [INFO] finngen_agent.graph: Received question: What are the strongest effects in the dataset
+2026-07-18 15:27:31,304 [INFO] finngen_agent.graph: Received question: Summarize the overall dataset
+2026-07-18 15:27:35,935 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:27:35,935 [INFO] finngen_agent.graph: Received question: List the top 10 genes and explain their relevance
+2026-07-18 15:27:35,938 [WARNING] finngen_agent.graph: Using default fallback for tool top_genes with question: List the top 10 genes and explain their relevance
+2026-07-18 15:27:42,480 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:27:42,481 [INFO] finngen_agent.graph: Received question: Compare type 2 diabetes and coronary artery disease
+2026-07-18 15:27:46,169 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:27:46,169 [INFO] finngen_agent.graph: Received question: Find the strongest gene associations for APOE
+2026-07-18 15:27:49,612 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:27:49,612 [INFO] finngen_agent.graph: Received question: Show me the top variants for hypertension
+2026-07-18 15:27:53,136 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:27:53,136 [INFO] finngen_agent.graph: Received question: What are the strongest effects in the dataset
+2026-07-18 15:39:22,901 [INFO] finngen_agent.graph: Received question: Summarize the overall dataset
+2026-07-18 15:39:26,876 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:39:26,877 [INFO] finngen_agent.graph: Received question: List the top 10 genes and explain their relevance
+2026-07-18 15:39:26,880 [WARNING] finngen_agent.graph: Using default fallback for tool top_genes with question: List the top 10 genes and explain their relevance
+2026-07-18 15:39:32,778 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:39:32,779 [INFO] finngen_agent.graph: Received question: Compare type 2 diabetes and coronary artery disease
+2026-07-18 15:39:35,779 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:39:35,779 [INFO] finngen_agent.graph: Received question: Find the strongest gene associations for APOE
+2026-07-18 15:39:42,586 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:39:42,587 [INFO] finngen_agent.graph: Received question: Show me the top variants for hypertension
+2026-07-18 15:39:45,355 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:39:45,355 [INFO] finngen_agent.graph: Received question: What are the strongest effects in the dataset
+2026-07-18 15:39:49,339 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:39:49,339 [INFO] finngen_agent.graph: Received question: Summarize chromosome-level patterns
+2026-07-18 15:39:52,471 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:39:52,472 [INFO] finngen_agent.graph: Received question: Which genes are shared between multiple phenotypes
+2026-07-18 15:39:52,476 [WARNING] finngen_agent.graph: Using default fallback for tool shared_genes with question: Which genes are shared between multiple phenotypes
+2026-07-18 15:39:57,206 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:40:59,926 [INFO] finngen_agent.graph: Received question: “List the top 10 genes and explain their relevance.”
+2026-07-18 15:40:59,931 [WARNING] finngen_agent.graph: Using default fallback for tool top_genes with question: “List the top 10 genes and explain their relevance.”
+2026-07-18 15:41:05,548 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:43:04,605 [INFO] finngen_agent.graph: Received question: “which gene causing the asthuma? and why?.”
+2026-07-18 15:43:07,718 [INFO] finngen_agent.graph: Agent completed successfully
+2026-07-18 15:48:50,760 [INFO] finngen_agent.graph: Received question: “Compare type 2 diabetes and coronary artery disease.”
+2026-07-18 15:48:56,026 [INFO] finngen_agent.graph: Agent completed successfully

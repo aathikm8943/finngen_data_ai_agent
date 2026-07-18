@@ -1,118 +1,194 @@
-# Data Ingestion
+# FinnGen Analytics Agent
 
-## Overview
+A lightweight research assistant for exploring FinnGen GWAS association data from a local DuckDB database. The project combines a LangGraph-based agent workflow, a DuckDB analytics layer, and an optional OpenAI-backed response path to answer natural-language questions about phenotypes, variants, genes, and dataset-wide patterns.
 
-The first stage of the FinnGen AI Agent project is responsible for discovering and downloading the required GWAS summary statistics from the public FinnGen R12 release.
+## What this project does
 
-Rather than downloading the complete FinnGen dataset, the ingestion pipeline is scoped to a small set of well-known disease phenotypes. This significantly reduces processing time while providing sufficient data for downstream ETL, analytics, and AI agent demonstrations.
+The agent can help you:
 
----
+- summarize the overall dataset
+- list available phenotypes
+- inspect top variants for a phenotype
+- find top genes associated with a phenotype or across the dataset
+- search for a gene’s associations
+- compare two phenotypes
+- inspect shared genes across phenotypes
+- review chromosome-level patterns and strongest effects
 
-## Data Source
+The system is designed for exploratory analysis rather than medical diagnosis. It works from local statistical association data and clearly distinguishes association from causation.
 
-**Dataset:** FinnGen Release 12 (R12)
+## Key features
 
-FinnGen is a large-scale public genomics project combining Finnish biobank samples with national health registry data to produce genome-wide association study (GWAS) summary statistics.
+- Natural-language querying through a small LangGraph workflow
+- Router-based tool selection for different analytics tasks
+- DuckDB-backed analytics over local FinnGen association data
+- Optional OpenAI integration for richer responses when an API key is available
+- Graceful fallback mode when no OpenAI key is configured
+- Separate runtime, state, and DAG logs for debugging and tracing
 
-This project uses the publicly available R12 release because it does not require manual approval and is suitable for engineering demonstrations.
+## Project structure
 
----
-
-## Selected Phenotypes
-
-The following disease phenotypes were selected because they are widely recognized and provide diverse examples for cross-phenotype analysis.
-
-| Disease | Status |
-|----------|--------|
-| Type 2 Diabetes | Downloaded |
-| Coronary Artery Disease | Downloaded |
-| Asthma | Downloaded |
-| Hypertension | Downloaded |
-| Depression | Downloaded |
-| Alzheimer's Disease | Downloaded |
-| Breast Cancer | Downloaded |
-| Rheumatoid Arthritis | Downloaded |
-| *(Additional phenotypes as required)* | Downloaded |
-
----
-
-## Directory Structure
-
-```
-data/
-├── manifest/
-│   └── finngen_R12_manifest.tsv
-│
-├── raw/
-│   ├── phenotype_1.tsv.gz
-│   ├── phenotype_2.tsv.gz
-│   ├── ...
-│
-└── metadata/
-    └── downloaded_files.csv
-```
-
----
-
-## Ingestion Workflow
-
-```
-FinnGen Manifest
-        │
-        ▼
-Download Manifest
-        │
-        ▼
-Search Selected Phenotypes
-        │
-        ▼
-Extract Download URLs
-        │
-        ▼
-Download GWAS Summary Statistics
-        │
-        ▼
-Store Metadata
+```text
+.
+├── main.py                     # CLI entry point
+├── requirements.txt            # Python dependencies
+├── data/
+│   ├── manifest/               # FinnGen manifest files
+│   ├── metadata/               # Download metadata
+│   ├── processed/              # Processed parquet inputs used to build the DB
+│   └── raw/                    # Raw downloaded artifacts
+├── database/
+│   ├── finngen.db              # Local DuckDB database used at runtime
+│   └── finngen.duckdb          # Alternate database artifact
+├── logs/                       # Runtime logs (agent, state, DAG)
+├── src/
+│   ├── agent/
+│   │   ├── config.py           # Model and API settings
+│   │   ├── graph.py            # LangGraph workflow and execution logic
+│   │   ├── logging_config.py   # Logging setup for runtime/state/DAG traces
+│   │   ├── prompts.py          # System and answer prompts
+│   │   ├── router.py           # Tool routing logic
+│   │   ├── state.py            # Agent state definition
+│   │   └── tools.py            # LangChain tool wrappers around analytics methods
+│   ├── database/
+│   │   ├── analytics.py        # DuckDB query layer
+│   │   ├── config.py           # DB path and project-root settings
+│   │   └── create_database.py  # Build the analytics DB from parquet files
+│   ├── ingestion/
+│   └── processing/
+└── tests/                      # Regression and prompt-suite tests
 ```
 
----
+## Prerequisites
 
-## Pipeline Responsibilities
+- Python 3.10+ recommended
+- A virtual environment is strongly recommended
+- Optional: an OpenAI API key for the LLM-backed response path
 
-The ingestion layer is intentionally lightweight and performs only the following tasks:
+## Installation
 
-- Download the FinnGen R12 manifest
-- Identify the selected disease phenotypes
-- Download the corresponding GWAS summary statistic files
-- Save download metadata
-- Organize files into a consistent project structure
+From the repository root:
 
-No parsing, filtering, transformation, or database loading is performed at this stage.
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
 
----
+## Environment configuration
 
-## Output
+The agent reads configuration from the project environment and optionally from a local .env file in the project root.
 
-After successful execution, the project contains:
+Useful variables:
 
-- FinnGen manifest
-- Raw GWAS summary statistic files
-- Download metadata
-- Organized directory structure for downstream processing
+```bash
+export OPENAI_API_KEY="your-api-key"         # optional but enables LLM-backed responses
+export MODEL_NAME="gpt-4.1-mini"            # optional override
+export MODEL_TEMPERATURE="0.2"              # optional override
+export LOG_LEVEL="INFO"                     # optional logging level
+```
 
-These files serve as the input for the ETL pipeline implemented in the next stage.
+If an OpenAI API key is not set, the agent falls back to a lightweight local response path that uses the tool output.
 
----
+## Preparing the database
 
-## Next Stage
+The analytics layer expects a DuckDB database populated from processed parquet files.
 
-The next phase of the project focuses on data processing:
+If the data has changed or you want to rebuild the database from scratch, run:
 
-- Read compressed GWAS files
-- Validate schema
-- Clean and normalize columns
-- Filter significant variants
-- Build the analytical dataset
-- Load processed data into DuckDB
+```bash
+cd /usr/aathi
+source venv/bin/activate
+python src/database/create_database.py
+```
 
-The ingestion layer remains unchanged once the required phenotype files have been downloaded.
+This will create or refresh the database at [database/finngen.db](database/finngen.db) from files in [data/processed](data/processed).
+
+## Running the agent
+
+### From the command line
+
+```bash
+source venv/bin/activate
+python main.py "Summarize the overall dataset"
+```
+
+### From Python
+
+```bash
+source venv/bin/activate
+PYTHONPATH=/src python - <<'PY'
+from agent.graph import FinnGenAgent
+
+agent = FinnGenAgent()
+print(agent.chat("List phenotypes"))
+PY
+```
+
+## Example prompts
+
+The agent is built to answer prompts such as:
+
+```text
+Summarize the overall dataset
+List the top genes and explain their relevance
+Compare type 2 diabetes and coronary artery disease
+Find the strongest gene associations for APOE
+Show me the top variants for hypertension
+What are the strongest effects in the dataset
+Summarize chromosome-level patterns
+Which genes are shared between multiple phenotypes
+```
+
+## How the agent works
+
+The runtime flow is:
+
+1. A user question enters the graph.
+2. The router selects the most relevant analytics tool.
+3. The tool executes against the DuckDB-backed analytics layer.
+4. The response node turns the tool result into a concise scientific summary.
+
+The core implementation lives in [src/agent/graph.py](src/agent/graph.py), with tool definitions in [src/agent/tools.py](src/agent/tools.py) and query logic in [src/database/analytics.py](src/database/analytics.py).
+
+## Logging
+
+The project writes logs to the [logs](logs) directory:
+
+- [logs/agent.log](logs/agent.log) for general runtime events
+- [logs/agent_state.log](logs/agent_state.log) for state transitions and final answers
+- [logs/agent_dag.log](logs/agent_dag.log) for graph execution traces
+
+The logging setup is handled in [src/agent/logging_config.py](src/agent/logging_config.py).
+
+## Testing
+
+The repository includes regression tests and a prompt suite.
+
+Run the core test suite:
+
+```bash
+source venv/bin/activate
+pytest -q
+```
+
+Or run the specific regression suite:
+
+```bash
+source venv/bin/activate
+pytest -q tests/test_router_and_logging.py
+```
+
+You can also run the prompt suite:
+
+```bash
+source venv/bin/activate
+PYTHONPATH=/src python tests/prompt_suite.py
+```
+
+## Notes and limitations
+
+- This project is intended for exploratory genomics analysis using local FinnGen summary statistics.
+- The agent uses statistical associations only; it does not infer causation.
+- It does not provide medical advice or treatment recommendations.
+- If the underlying data changes, rebuild the database before running the agent again.

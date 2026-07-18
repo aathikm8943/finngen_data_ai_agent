@@ -5,3 +5,6 @@ ipykernel
 polars
 pyarrow
 duckdb
+langgraph
+langchain
+langchain_openai
